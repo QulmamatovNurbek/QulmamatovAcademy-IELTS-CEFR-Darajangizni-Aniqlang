@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS & CEFR Daraja Aniqlash Testi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* Test Type Selection Screen */
+        .test-selection {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .test-type-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px 50px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-align: center;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .test-type-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .test-type-card:hover::before {
+            opacity: 1;
+            animation: rotate 2s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .test-type-card:hover {
+            transform: translateY(-15px) scale(1.08) rotate(2deg);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+        
+        .test-type-card:active {
+            transform: translateY(-10px) scale(1.05);
+        }
+        
+        .test-type-card h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .test-type-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Start Test Screen */
+        .start-screen {
+            display: none;
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .test-info {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            animation: slideInLeft 0.6s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .test-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .test-info ul {
+            list-style: none;
+            text-align: left;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        .test-info li {
+            padding: 10px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .test-info li:nth-child(1) { animation-delay: 0.1s; }
+        .test-info li:nth-child(2) { animation-delay: 0.2s; }
+        .test-info li:nth-child(3) { animation-delay: 0.3s; }
+        .test-info li:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .start-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .start-btn:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .start-btn:active {
+            transform: translateY(-4px) scale(1.05);
+        }
+        
+        /* Quiz Screen */
+        .quiz-screen {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            transition: width 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .question-counter {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .question-card h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .option:hover::before {
+            left: 100%;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(15px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .option:active {
+            transform: translateX(10px) scale(0.98);
+        }
+        
+        .option.selected {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-color: #667eea;
+            transform: translateX(10px) scale(1.02);
+            animation: selectedPulse 0.5s ease;
+        }
+        
+        @keyframes selectedPulse {
+            0%, 100% { transform: translateX(10px) scale(1.02); }
+            50% { transform: translateX(10px) scale(1.05); }
+        }
+        
+        .option.correct {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+            border-color: #00b09b;
+            animation: correctBounce 0.6s ease;
+        }
+        
+        @keyframes correctBounce {
+            0%, 100% { transform: translateY(0); }
+            25% { transform: translateY(-10px); }
+            50% { transform: translateY(0); }
+            75% { transform: translateY(-5px); }
+        }
+        
+        .option.incorrect {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            border-color: #ff416c;
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            float: right;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .next-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+        
+        .next-btn:hover::after {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .next-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .next-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        .result-badge {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 60px;
+            border-radius: 20px;
+            margin: 30px 0;
+            animation: resultPop 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes resultPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        
+        .result-badge h2 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .result-badge p {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        
+        .result-details {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+            animation: slideInRight 0.6s ease;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .result-details h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .result-details ul {
+            list-style: none;
+        }
+        
+        .result-details li {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .result-details li:nth-child(1) { animation-delay: 0.1s; }
+        .result-details li:nth-child(2) { animation-delay: 0.2s; }
+        .result-details li:nth-child(3) { animation-delay: 0.3s; }
+        .result-details li:nth-child(4) { animation-delay: 0.4s; }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .restart-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .restart-btn:hover::before {
+            width: 250px;
+            height: 250px;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .restart-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .back-btn:hover {
+            background: #5a6268;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-btn:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Daraja Aniqlash Testi</h1>
+            <p>IELTS yoki CEFR darajangizni aniqlang</p>
+        </div>
+        
+        <!-- Test Type Selection -->
+        <div id="testSelection" class="test-selection">
+            <div class="test-type-card" onclick="selectTestType('CEFR')">
+                <h2>CEFR</h2>
+                <p>Common European Framework</p>
+                <p>A1 - C2 darajalar</p>
+            </div>
+            <div class="test-type-card" onclick="selectTestType('IELTS')">
+                <h2>IELTS</h2>
+                <p>International English Testing</p>
+                <p>1.0 - 9.0 ball</p>
+            </div>
+        </div>
+        
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <button class="back-btn" onclick="backToSelection()">← Orqaga</button>
+            <div class="test-info">
+                <h3 id="testTypeTitle"></h3>
+                <ul>
+                    <li>📝 Jami 25 ta savol</li>
+                    <li>⏱️ Har bir savol uchun vaqt beriladi</li>
+                    <li>📊 Har bir javob tahlil qilinadi</li>
+                    <li>🎯 Professional daraja aniqlanadi</li>
+                </ul>
+            </div>
+            <button class="start-btn" onclick="startQuiz()">Testni Boshlash</button>
+        </div>
+        
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="quiz-screen">
+            <button class="back-btn" onclick="backToStart()">← Orqaga</button>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <div class="question-counter" id="questionCounter"></div>
+            <div class="question-card">
+                <h3 id="questionText"></h3>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+            <button class="next-btn" id="nextBtn" onclick="nextQuestion()" disabled>Keyingisi →</button>
+        </div>
+        
+        <!-- Result Screen -->
+        <div id="resultScreen" class="result-screen">
+            <div class="result-badge">
+                <h2 id="resultLevel"></h2>
+                <p id="resultScore"></p>
+                <p id="resultDescription"></p>
+            </div>
+            <div class="result-details">
+                <h3>📊 Natijalar tahlili</h3>
+                <ul id="resultDetails"></ul>
+            </div>
+            <button class="restart-btn" onclick="restartTest()">🔄 Qayta Testdan O'tish</button>
+            <button class="restart-btn" onclick="backToSelection()">🏠 Bosh Sahifa</button>
+        </div>
+    </div>
+
+    <script>
+        let testType = '';
+        let currentQuestion = 0;
+        let score = 0;
+        let answers = [];
+        
+        const cefrQuestions = [
+            // A1 Level
+            {
+                level: 'A1',
+                question: "Choose the correct answer: Hello, my name ___ Maria.",
+                options: ["am", "is", "are", "be"],
+                correct: 1
+            },
+            {
+                level: 'A1',
+                question: "I ___ from Spain.",
+                options: ["am", "is", "are", "be"],
+                correct: 0
+            },
+            {
+                level: 'A1',
+                question: "This is ___ book.",
+                options: ["my", "I", "me", "mine"],
+                correct: 0
+            },
+            // A2 Level
+            {
+                level: 'A2',
+                question: "Yesterday, I ___ to the cinema.",
+                options: ["go", "goes", "went", "going"],
+                correct: 2
+            },
+            {
+                level: 'A2',
+                question: "She ___ speak three languages.",
+                options: ["can", "cans", "could", "will can"],
+                correct: 0
+            },
+            {
+                level: 'A2',
+                question: "There ___ many people at the party last night.",
+                options: ["was", "were", "is", "are"],
+                correct: 1
+            },
+            // B1 Level
+            {
+                level: 'B1',
+                question: "I've been studying English ___ five years.",
+                options: ["since", "for", "during", "from"],
+                correct: 1
+            },
+            {
+                level: 'B1',
+                question: "If I ___ enough money, I would buy a new car.",
+                options: ["have", "has", "had", "having"],
+                correct: 2
+            },
+            {
+                level: 'B1',
+                question: "The movie ___ we saw yesterday was excellent.",
+                options: ["who", "which", "where", "what"],
+                correct: 1
+            },
+            {
+                level: 'B1',
+                question: "I'm looking forward ___ you again.",
+                options: ["see", "to see", "to seeing", "seeing"],
+                correct: 2
+            },
+            // B2 Level
+            {
+                level: 'B2',
+                question: "By the time you arrive, I ___ dinner.",
+                options: ["will finish", "will have finished", "finish", "am finishing"],
+                correct: 1
+            },
+            {
+                level: 'B2',
+                question: "The conference ___ place in Berlin next month.",
+                options: ["takes", "is taking", "will take", "took"],
+                correct: 2
+            },
+            {
+                level: 'B2',
+                question: "She denied ___ the money.",
+                options: ["to steal", "steal", "stealing", "stole"],
+                correct: 2
+            },
+            {
+                level: 'B2',
+                question: "___ the weather, the event was a success.",
+                options: ["Despite", "Although", "However", "But"],
+                correct: 0
+            },
+            {
+                level: 'B2',
+                question: "The research ___ by a team of scientists.",
+                options: ["conducted", "was conducted", "has conducted", "conducting"],
+                correct: 1
+            },
+            // C1 Level
+            {
+                level: 'C1',
+                question: "Had I known about the complications, I ___ differently.",
+                options: ["would act", "would have acted", "will act", "had acted"],
+                correct: 1
+            },
+            {
+                level: 'C1',
+                question: "The proposal met with ___ approval from the board.",
+                options: ["unanimous", "unique", "universal", "uniform"],
+                correct: 0
+            },
+            {
+                level: 'C1',
+                question: "She is ___ fluent in French that people think she's native.",
+                options: ["so", "such", "very", "too"],
+                correct: 0
+            },
+            {
+                level: 'C1',
+                question: "The defendant was accused of having ___ the evidence.",
+                options: ["fabricate", "fabricated", "fabricating", "fabrication"],
+                correct: 1
+            },
+            {
+                level: 'C1',
+                question: "___ the circumstances, I believe we made the right decision.",
+                options: ["Given", "Giving", "Give", "Gave"],
+                correct: 0
+            },
+            // C2 Level
+            {
+                level: 'C2',
+                question: "Not only ___ the project on time, but she also exceeded expectations.",
+                options: ["she completed", "did she complete", "she did complete", "completed she"],
+                correct: 1
+            },
+            {
+                level: 'C2',
+                question: "The politician's rhetoric was criticized for being unduly ___.",
+                options: ["verbose", "verbal", "veritable", "versatile"],
+                correct: 0
+            },
+            {
+                level: 'C2',
+                question: "The implications of the study are ___ far-reaching.",
+                options: ["potential", "potentially", "potent", "potentiality"],
+                correct: 1
+            },
+            {
+                level: 'C2',
+                question: "His argument was predicated on the assumption that resources are ___.",
+                options: ["finite", "final", "finished", "finalize"],
+                correct: 0
+            },
+            {
+                level: 'C2',
+                question: "The committee's findings were deemed ___ by independent reviewers.",
+                options: ["irrefutable", "refutable", "irrefutably", "refutably"],
+                correct: 0
+            }
+        ];
+        
+        const ieltsQuestions = [
+            // Band 3-4
+            {
+                level: '3-4',
+                question: "Choose the correct form: I ___ hungry.",
+                options: ["am", "is", "are", "be"],
+                correct: 0
+            },
+            {
+                level: '3-4',
+                question: "They ___ to school every day.",
+                options: ["go", "goes", "going", "went"],
+                correct: 0
+            },
+            {
+                level: '3-4',
+                question: "She ___ a doctor.",
+                options: ["am", "is", "are", "be"],
+                correct: 1
+            },
+            // Band 4-5
+            {
+                level: '4-5',
+                question: "Last weekend, we ___ to the beach.",
+                options: ["go", "went", "gone", "going"],
+                correct: 1
+            },
+            {
+                level: '4-5',
+                question: "I ___ this book three times already.",
+                options: ["read", "reads", "have read", "am reading"],
+                correct: 2
+            },
+            {
+                level: '4-5',
+                question: "He ___ play the guitar when he was younger.",
+                options: ["can", "could", "may", "might"],
+                correct: 1
+            },
+            // Band 5-6
+            {
+                level: '5-6',
+                question: "The house ___ by my grandfather in 1960.",
+                options: ["built", "was built", "has built", "building"],
+                correct: 1
+            },
+            {
+                level: '5-6',
+                question: "She asked me ___ I had finished the report.",
+                options: ["that", "if", "what", "which"],
+                correct: 1
+            },
+            {
+                level: '5-6',
+                question: "I wish I ___ more time to prepare for the exam.",
+                options: ["have", "had", "has", "having"],
+                correct: 1
+            },
+            {
+                level: '5-6',
+                question: "Despite ___ hard, he didn't pass the test.",
+                options: ["study", "studying", "studied", "to study"],
+                correct: 1
+            },
+            // Band 6-7
+            {
+                level: '6-7',
+                question: "By the time we arrive, the meeting ___ already ___.",
+                options: ["will / start", "will / have started", "has / started", "had / started"],
+                correct: 1
+            },
+            {
+                level: '6-7',
+                question: "The company is considering ___ its operations overseas.",
+                options: ["expand", "to expand", "expanding", "expanded"],
+                correct: 2
+            },
+            {
+                level: '6-7',
+                question: "Rarely ___ such dedication in a student.",
+                options: ["I have seen", "have I seen", "I see", "do I see"],
+                correct: 1
+            },
+            {
+                level: '6-7',
+                question: "The proposal ___ by the committee yesterday.",
+                options: ["rejected", "was rejected", "is rejected", "has rejected"],
+                correct: 1
+            },
+            // Band 7-8
+            {
+                level: '7-8',
+                question: "Had they informed us earlier, we ___ appropriate action.",
+                options: ["would take", "would have taken", "will take", "took"],
+                correct: 1
+            },
+            {
+                level: '7-8',
+                question: "The research findings were deemed to be ___ significant.",
+                options: ["statistical", "statistically", "statistics", "statistician"],
+                correct: 1
+            },
+            {
+                level: '7-8',
+                question: "The economic downturn has had ___ implications for employment.",
+                options: ["far-reaching", "far-reached", "reaching-far", "reach-far"],
+                correct: 0
+            },
+            {
+                level: '7-8',
+                question: "___ the evidence presented, the jury reached a verdict.",
+                options: ["Considering", "Considered", "Consider", "Considers"],
+                correct: 0
+            },
+            {
+                level: '7-8',
+                question: "Scarcely ___ the announcement when protests began.",
+                options: ["had they made", "they had made", "did they make", "they made"],
+                correct: 0
+            },
+            // Band 8-9
+            {
+                level: '8-9',
+                question: "Not only ___ the theory comprehensively, but she also provided empirical evidence.",
+                options: ["she explained", "did she explain", "she did explain", "explained she"],
+                correct: 1
+            },
+            {
+                level: '8-9',
+                question: "The politician's discourse was characterized by its ___ ambiguity.",
+                options: ["inherent", "inherit", "inherence", "inherently"],
+                correct: 0
+            },
+            {
+                level: '8-9',
+                question: "The implications of climate change are ___ more severe than previously thought.",
+                options: ["potential", "potentially", "potent", "potentiality"],
+                correct: 1
+            },
+            {
+                level: '8-9',
+                question: "His hypothesis was predicated upon the assumption that the variables were ___.",
+                options: ["interdependent", "independence", "independently", "depend"],
+                correct: 0
+            },
+            {
+                level: '8-9',
+                question: "The committee's recommendations were deemed ___ by independent auditors.",
+                options: ["implement", "implementable", "implementation", "implementing"],
+                correct: 1
+            }
+        ];
+        
+        let currentQuestions = [];
+        
+        function selectTestType(type) {
+            testType = type;
+            currentQuestions = type === 'CEFR' ? cefrQuestions : ieltsQuestions;
+            
+            document.getElementById('testSelection').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            document.getElementById('testTypeTitle').textContent = type + ' Daraja Aniqlash Testi';
+        }
+        
+        function backToSelection() {
+            document.getElementById('testSelection').style.display = 'flex';
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'none';
+            resetQuiz();
+        }
+        
+        function backToStart() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+            resetQuiz();
+        }
+        
+        function startQuiz() {
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            loadQuestion();
+        }
+        
+        function loadQuestion() {
+            const question = currentQuestions[currentQuestion];
+            const progress = ((currentQuestion + 1) / currentQuestions.length) * 100;
+            
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('questionCounter').textContent = `Savol ${currentQuestion + 1} / ${currentQuestions.length}`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            document.getElementById('nextBtn').disabled = true;
+        }
+        
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            const question = currentQuestions[currentQuestion];
+            
+            // Remove previous selections
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+                opt.onclick = null;
+            });
+            
+            options[index].classList.add('selected');
+            
+            const isCorrect = index === question.correct;
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            answers.push({
+                question: currentQuestion,
+                level: question.level,
+                correct: isCorrect
+            });
+            
+            setTimeout(() => {
+                options[question.correct].classList.add('correct');
+                if (!isCorrect) {
+                    options[index].classList.add('incorrect');
+                }
+                
+                setTimeout(() => {
+                    document.getElementById('nextBtn').disabled = false;
+                }, 500);
+            }, 300);
+        }
+        
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        function calculateLevel() {
+            const percentage = (score / currentQuestions.length) * 100;
+            
+            if (testType === 'CEFR') {
+                if (percentage >= 90) return { level: 'C2', desc: 'Mukammal darajadagi foydalanuvchi - Ona tilida gapirgandek erkin va to\'g\'ri ingliz tilida muloqot qila olasiz' };
+                if (percentage >= 80) return { level: 'C1', desc: 'Ilg\'or darajadagi foydalanuvchi - Murakkab mavzularda erkin fikr bildirib, professional darajada til bilasiz' };
+                if (percentage >= 70) return { level: 'B2', desc: 'Yuqori o\'rta daraja - Ko\'p holatlarda mustaqil muloqot qila olasiz, og\'zaki va yozma nutqda yaxshi' };
+                if (percentage >= 55) return { level: 'B1', desc: 'O\'rta daraja - Kundalik hayotda asosiy mavzularda muloqot qilish mumkin, oddiy matnlarni tushunasiz' };
+                if (percentage >= 40) return { level: 'A2', desc: 'Boshlang\'ich yuqori daraja - Oddiy gaplar va iboralarni tushunasiz, asosiy ma\'lumot almasha olasiz' };
+                return { level: 'A1', desc: 'Boshlang\'ich daraja - Juda oddiy iboralar va kundalik so\'zlarni bilasiz, elementar muloqot qilasiz' };
+            } else {
+                // IELTS
+                if (percentage >= 90) return { level: 'IELTS 8.5-9', desc: 'Mutaxassis foydalanuvchi - To\'liq tushunadigan va professional darajada ingliz tilida ishlaysiz' };
+                if (percentage >= 85) return { level: 'IELTS 8', desc: 'Juda yaxshi foydalanuvchi - Ba\'zi noaniqliklar bo\'lsa-da, murakkab mavzularni yaxshi tushunadigan daraja' };
+                if (percentage >= 75) return { level: 'IELTS 7-7.5', desc: 'Yaxshi foydalanuvchi - Murakkab til jihatlarini yaxshi tushunadigan, ko\'p vaziyatlarda to\'g\'ri foydalana oladigan daraja' };
+                if (percentage >= 65) return { level: 'IELTS 6-6.5', desc: 'Malakali foydalanuvchi - Ba\'zi xatolar bo\'lsa-da, tanish vaziyatlarda yaxshi muloqot qila oladigan daraja' };
+                if (percentage >= 50) return { level: 'IELTS 5-5.5', desc: 'Cheklangan foydalanuvchi - Asosiy ma\'nolarni tushuna oladigan, lekin ko\'p xatolarga yo\'l qo\'yadigan daraja' };
+                if (percentage >= 35) return { level: 'IELTS 4-4.5', desc: 'Juda cheklangan foydalanuvchi - Faqat tanish vaziyatlarda asosiy tushunchalarni bila oladigan daraja' };
+                return { level: 'IELTS 3-3.5', desc: 'Juda past daraja - Faqat juda oddiy va tanish vaziyatlarda umumiy ma\'noni tushuna oladigan daraja' };
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+            
+            const result = calculateLevel();
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            
+            document.getElementById('resultLevel').textContent = result.level;
+            document.getElementById('resultScore').textContent = `${score} / ${currentQuestions.length} to'g'ri javob (${percentage}%)`;
+            document.getElementById('resultDescription').textContent = result.desc;
+            
+            const detailsList = document.getElementById('resultDetails');
+            detailsList.innerHTML = `
+                <li><strong>To'g'ri javoblar:</strong> ${score} ta</li>
+                <li><strong>Noto'g'ri javoblar:</strong> ${currentQuestions.length - score} ta</li>
+                <li><strong>Umumiy natija:</strong> ${percentage}%</li>
+                <li><strong>Sizning darajangiz:</strong> ${result.level}<br><em>${result.desc}</em></li>
+            `;
+        }
+        
+        function restartTest() {
+            resetQuiz();
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'block';
+        }
+        
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answers = [];
+        }
+    </script>
+</body>
+</html>
